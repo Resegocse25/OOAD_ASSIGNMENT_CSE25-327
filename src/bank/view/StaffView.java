@@ -7,6 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import bank.controller.TransactionController;
 
 public class StaffView {
     private LoginController controller = new LoginController();
@@ -39,10 +40,23 @@ public class StaffView {
         });
         backButton.setOnAction(e -> new LoginView().show(stage));
 
+        TextField interestId = new TextField();
+        interestId.setPromptText("Customer ID to pay interest to");
+        Button interestButton = new Button("Pay Monthly Interest");
+        interestButton.setOnAction(e -> {
+            Customer c = controller.findCustomer(interestId.getText().trim());
+            if (c == null) {
+                message.setText("Customer not found");
+                return;
+            }
+            new TransactionController(c).payInterest();
+            message.setText("Interest paid");
+        });
+
         VBox box = new VBox(10, new Label("Staff: Register Customer"), firstName, surname,
-                address, password, registerButton, result, message, backButton);
+                address, password, registerButton, result, interestId, interestButton, message, backButton);
         box.setPadding(new Insets(20));
-        stage.setScene(new Scene(box, 350, 420));
+        stage.setScene(new Scene(box, 350, 520));
         stage.setTitle("Staff");
     }
 }

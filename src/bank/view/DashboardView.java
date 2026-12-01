@@ -25,7 +25,7 @@ public class DashboardView {
         this.transactionController = new TransactionController(customer);
     }
 
-    // fills the drop-down with this customer's accounts
+    // fills the drop drown tab with the customers accounts
     private void refreshAccounts() {
         accountBox.getItems().clear();
         for (Account a : accountController.getAccounts()) {
@@ -33,7 +33,7 @@ public class DashboardView {
         }
     }
 
-    // the account number is the text before the first space
+    // the acc# is the text before the first space
     private String selectedAccount() {
         String chosen = accountBox.getValue();
         if (chosen == null) {
@@ -42,7 +42,7 @@ public class DashboardView {
         return chosen.split(" ")[0];
     }
 
-    // shows the balance and history of the selected account
+    // shows the balance and trans history of the selected account
     private void refreshDetails() {
         historyList.getItems().clear();
         String acc = selectedAccount();
@@ -56,7 +56,7 @@ public class DashboardView {
         }
     }
 
-    // reads a number from a text box, returns -1 if it isn't a number
+    //tgis reads a number from a text box and returns -1 if it isn't a number
     private double readAmount(TextField field) {
         try {
             return Double.parseDouble(field.getText().trim());

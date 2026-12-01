@@ -5,7 +5,7 @@ import java.sql.*;
 
 public class CustomerDAO {
 
-    // CREATE
+    // create
     public void save(Customer c) {
         String sql = "INSERT INTO customers (customer_id, first_name, surname, address) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -20,7 +20,7 @@ public class CustomerDAO {
         }
     }
 
-    // READ
+    // read
     public Customer find(String customerId) {
         String sql = "SELECT * FROM customers WHERE customer_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -39,7 +39,7 @@ public class CustomerDAO {
         return null; // not found
     }
 
-    // UPDATE
+    // update
     public void update(Customer c) {
         String sql = "UPDATE customers SET first_name = ?, surname = ?, address = ? WHERE customer_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -54,7 +54,7 @@ public class CustomerDAO {
         }
     }
 
-    // DELETE
+    // delete
     public void delete(String customerId) {
         String sql = "DELETE FROM customers WHERE customer_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();

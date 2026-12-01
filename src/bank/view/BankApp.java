@@ -2,7 +2,7 @@ package bank.view;
 
 import bank.dao.DatabaseConnection;
 import javafx.application.Application;
-import javafx.stage.Stage;
+import javafx.stage.Stage; //applc window
 
 public class BankApp extends Application {
     @Override

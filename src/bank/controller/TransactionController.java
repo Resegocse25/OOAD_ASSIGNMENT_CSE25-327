@@ -24,13 +24,13 @@ public class TransactionController {
         return null;
     }
 
-    // saves the new balance and the newest transaction
+    // saves/updates the new balance and transaction
     private void saveChanges(Account a) {
         accountDAO.updateBalance(a);
         List<Transaction> list = a.getTransactions();
         transactionDAO.save(a.getAccountNumber(), list.get(list.size() - 1));
     }
-
+//for checking if the acc exists
     public boolean deposit(String accountNumber, double amount) {
         Account a = findAccount(accountNumber);
         if (a == null || amount <= 0) {
@@ -40,11 +40,11 @@ public class TransactionController {
         saveChanges(a);
         return true;
     }
-
+//finds the acc
     public boolean withdraw(String accountNumber, double amount) {
         Account a = findAccount(accountNumber);
         if (a == null || !(a instanceof Withdrawable)) {
-            return false; // missing account, or a Savings account
+            return false; // missing account or a Savings account
         }
         boolean done = ((Withdrawable) a).withdraw(amount);
         if (done) {
@@ -53,7 +53,7 @@ public class TransactionController {
         return done;
     }
 
-    // pays interest into every interest-bearing account this customer has
+    // this pays interest into every interest bearing account this customer has
     public void payInterest() {
         for (Account a : accountDAO.findByCustomer(customer.getCustomerId())) {
             if (a instanceof InterestBearing) {

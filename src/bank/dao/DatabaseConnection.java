@@ -6,7 +6,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseConnection {
-
+//Tells JDBC to connect to a local SQLite DB
     private static final String URL = "jdbc:sqlite:bank.db";
 
     public static Connection getConnection() throws SQLException {

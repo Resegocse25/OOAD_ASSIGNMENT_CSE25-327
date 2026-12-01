@@ -13,7 +13,7 @@ public class Transaction {
         this.date = LocalDateTime.now();
     }
 
-    // second constructor, used later to rebuild a transaction from the database
+    //constructor #2, used later to rebuild a transaction from the DB
     public Transaction(String type, double amount, LocalDateTime date) {
         this.type = type;
         this.amount = amount;

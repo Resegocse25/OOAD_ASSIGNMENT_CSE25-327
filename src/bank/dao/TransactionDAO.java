@@ -8,7 +8,7 @@ import java.util.List;
 
 public class TransactionDAO {
 
-    // CREATE
+    // create
     public void save(String accountNumber, Transaction t) {
         String sql = "INSERT INTO transactions (account_number, type, amount, date) VALUES (?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -23,7 +23,7 @@ public class TransactionDAO {
         }
     }
 
-    // READ
+    // read
     public List<Transaction> findByAccount(String accountNumber) {
         List<Transaction> list = new ArrayList<>();
         String sql = "SELECT * FROM transactions WHERE account_number = ?";

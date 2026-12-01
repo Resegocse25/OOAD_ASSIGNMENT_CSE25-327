@@ -16,7 +16,7 @@ public class LoginDAO {
         }
     }
 
-    // true only if this ID and password match a saved login
+    // true only if this ID and p-word match a saved login
     public boolean check(String customerId, String password) {
         String sql = "SELECT * FROM logins WHERE customer_id = ? AND password = ?";
         try (Connection conn = DatabaseConnection.getConnection();

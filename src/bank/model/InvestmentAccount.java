@@ -11,7 +11,7 @@ public class InvestmentAccount extends Account implements Withdrawable, Interest
         }
         deposit(initialDeposit);
     }
-    // used when loading from the database (the BWP500 rule applied when it was opened)
+    // apparantly used when loading from the database
     public InvestmentAccount(String accNo, String branch) {
         super(accNo, branch);
     }

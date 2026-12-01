@@ -7,7 +7,7 @@ import java.util.List;
 
 public class AccountDAO {
 
-    // CREATE
+    //for create ops
     public void save(Account a, String customerId) {
         String type = "Cheque";
         String employerName = null;
@@ -71,7 +71,7 @@ public class AccountDAO {
         return list;
     }
 
-    // UPDATE (after a deposit, withdrawal or interest payment)
+    // update (after a deposit, withdrawal or interest payment)
     public void updateBalance(Account a) {
         String sql = "UPDATE accounts SET balance = ? WHERE account_number = ?";
         try (Connection conn = DatabaseConnection.getConnection();
@@ -84,7 +84,7 @@ public class AccountDAO {
         }
     }
 
-    // DELETE
+    //delete
     public void delete(String accountNumber) {
         String sql = "DELETE FROM accounts WHERE account_number = ?";
         try (Connection conn = DatabaseConnection.getConnection();

@@ -6,7 +6,7 @@ import bank.model.*;
 import java.util.List;
 
 public class AccountController {
-    private static final String BRANCH = "001";
+    private static final String BRANCH = "001"; //a CONSISTENT Branch code when creating accounts
     private Customer customer;
     private AccountDAO accountDAO = new AccountDAO();
     private TransactionDAO transactionDAO = new TransactionDAO();
@@ -14,7 +14,7 @@ public class AccountController {
     public AccountController(Customer customer) {
         this.customer = customer;
     }
-
+// gerates acc# using first letter pg the acc types
     public Account openAccount(String type, double initialDeposit,
                                String employerName, String employerAddress) {
         String accNo = type.substring(0, 1) + System.currentTimeMillis();
@@ -34,7 +34,7 @@ public class AccountController {
             throw new IllegalArgumentException("Unknown account type");
         }
 
-        // the Investment constructor already deposited its money
+        //
         if (!type.equals("Investment") && initialDeposit > 0) {
             a.deposit(initialDeposit);
         }

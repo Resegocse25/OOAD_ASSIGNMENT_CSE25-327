@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 public class TestApp extends Application {
     @Override
     public void start(Stage stage) {
-        stage.setScene(new Scene(new Label("JavaFX works"), 300, 100));
+        stage.setScene(new Scene(new Label(" The JavaFX works"), 300, 100));
         stage.setTitle("Test");
         stage.show();
     }

@@ -18,7 +18,7 @@ public abstract class Account {
         deposit(amount, "Deposit");
     }
 
-    // overloaded version, lets us label interest payments
+    // overloading deposit (to lbl)
     public void deposit(double amount, String type) {
         if (amount > 0) {
             balance += amount;
@@ -36,7 +36,7 @@ public abstract class Account {
         return false;
     }
 
-    // only used when loading an account back from the database
+    // rmbr this is for loading an account back from the database
     public void restore(double balance, List<Transaction> history) {
         this.balance = balance;
         this.transactions = history;

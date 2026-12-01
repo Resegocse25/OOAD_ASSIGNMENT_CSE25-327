@@ -9,7 +9,7 @@ public class LoginController {
     private LoginDAO loginDAO = new LoginDAO();
     private Customer currentCustomer;
 
-    // returns the customer if the details are right, otherwise null
+    // either returns the customer if the dtls are right ir nothin
     public Customer login(String customerId, String password) {
         if (loginDAO.check(customerId, password)) {
             currentCustomer = customerDAO.find(customerId);
@@ -26,7 +26,7 @@ public class LoginController {
         return currentCustomer;
     }
 
-    // used by bank staff to register a new customer
+    // for bank staff/tellr to register a new customer
     public Customer registerCustomer(String firstName, String surname, String address, String password) {
         if (firstName.isEmpty() || surname.isEmpty() || address.isEmpty() || password.isEmpty()) {
             throw new IllegalArgumentException("All fields are required");
@@ -37,4 +37,6 @@ public class LoginController {
         loginDAO.save(id, password);
         return c;
     }
+    // for the pay interest comtroller
+    public Customer findCustomer(String id) { return customerDAO.find(id); }
 }
